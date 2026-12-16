@@ -32,8 +32,9 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
     vec2 curSize = (iCurrentCursor.z > 0.0 && iCurrentCursor.w > 0.0) ? iCurrentCursor.zw : vec2(10.0, 20.0);
     vec2 prevSize = (iPreviousCursor.z > 0.0 && iPreviousCursor.w > 0.0) ? iPreviousCursor.zw : curSize;
 
-    // Skip drawing when neither cursor coordinate is positive (for example, at (0, 0))
-    if (iCurrentCursor.x > 0.0 || iCurrentCursor.y > 0.0) {
+    // Skip drawing when a program hides the cursor (\e[?25l) or when neither
+    // cursor coordinate is positive (for example, at (0, 0))
+    if (iCursorVisible != 0 && (iCurrentCursor.x > 0.0 || iCurrentCursor.y > 0.0)) {
         vec2 endCenter = iCurrentCursor.xy + vec2(curSize.x, -curSize.y) * 0.5;
         vec2 halfSize = curSize * 0.5;
         
